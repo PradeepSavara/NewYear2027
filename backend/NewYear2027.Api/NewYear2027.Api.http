@@ -1,0 +1,31 @@
+@NewYear2027.Api_HostAddress = http://localhost:5074
+
+GET {{NewYear2027.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+POST {{NewYear2027.Api_HostAddress}}/api/rsvps
+Content-Type: application/json
+
+{
+	"fullName": "Sample Guest",
+	"email": "guest@example.test",
+	"guestCount": 2
+}
+
+###
+
+POST {{NewYear2027.Api_HostAddress}}/api/rsvps
+Content-Type: application/json
+
+{
+	"fullName": "Sample Guest",
+	"email": "not-an-email",
+	"guestCount": 0
+}
+
+###
+
+GET {{NewYear2027.Api_HostAddress}}/api/rsvps/00000000-0000-0000-0000-000000000000
+Accept: application/json
