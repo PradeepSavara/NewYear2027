@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'https://backend-new2027-g3afd9azfvfvfjfu.centralindia-01.azurewebsites.net'
+).replace(/\/$/, '')
 
 const celebrationDate = new Date('2027-01-01T00:00:00')
 
