@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+
 const celebrationDate = new Date('2027-01-01T00:00:00')
 
 function getTimeLeft() {
@@ -33,7 +35,7 @@ function App() {
     setRsvpMessage('')
 
     try {
-      const response = await fetch('/api/rsvps', {
+      const response = await fetch(`${API_BASE_URL}/api/rsvps`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

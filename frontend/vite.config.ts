@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:5074',
+        target: 'https://backend-new2027-g3afd9azfvfvfjfu.centralindia-01.azurewebsites.net',
         changeOrigin: true,
       },
     },
