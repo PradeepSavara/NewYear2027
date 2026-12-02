@@ -1,4 +1,5 @@
 using System.Threading.RateLimiting;
+using Azure.Communication.Email;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using NewYear2027.Api.Data;
@@ -25,6 +26,14 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(
     connectionString,
     sqlServer => sqlServer.EnableRetryOnFailure()));
+builder.Services.AddSingleton(serviceProvider =>
+{
+    var emailConnectionString = builder.Configuration["AzureCommunicationServices:ConnectionString"]
+        ?? throw new InvalidOperationException(
+            "Azure Communication Services email connection string is not configured.");
+    return new EmailClient(emailConnectionString);
+});
+builder.Services.AddScoped<IRsvpEmailSender, AzureCommunicationEmailSender>();
 builder.Services.AddScoped<IRsvpService, RsvpService>();
 builder.Services.AddRateLimiter(options =>
 {

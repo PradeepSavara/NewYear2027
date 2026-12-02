@@ -6,7 +6,10 @@ using NewYear2027.Api.Models;
 
 namespace NewYear2027.Api.Services;
 
-public sealed class RsvpService(AppDbContext dbContext) : IRsvpService
+public sealed class RsvpService(
+    AppDbContext dbContext,
+    IRsvpEmailSender emailSender,
+    ILogger<RsvpService> logger) : IRsvpService
 {
     public async Task<RsvpResponse> CreateAsync(
         CreateRsvpRequest request,
@@ -32,6 +35,22 @@ public sealed class RsvpService(AppDbContext dbContext) : IRsvpService
         catch (DbUpdateException exception) when (IsUniqueConstraintViolation(exception))
         {
             throw new DuplicateRsvpException();
+        }
+
+        try
+        {
+            await emailSender.SendConfirmationAsync(
+                rsvp.Id,
+                rsvp.FullName,
+                rsvp.Email,
+                rsvp.GuestCount,
+                cancellationToken);
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception,
+                "RSVP {RsvpId} was saved, but its confirmation email could not be sent.",
+                rsvp.Id);
         }
 
         return ToResponse(rsvp);
