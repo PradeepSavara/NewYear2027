@@ -1,0 +1,27 @@
+trigger:
+  branches:
+    include:
+      - main
+      - develop-01
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  # Install Node.js
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: 'Install Node.js'
+
+  # Navigate to frontend and install dependencies
+  - script: |
+      cd frontend
+      npm install
+    displayName: 'Install React Dependencies'
+
+  # Build React application
+  - script: |
+      cd frontend
+      npm run build
+    displayName: 'Build React Application'
